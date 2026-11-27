@@ -1,0 +1,10 @@
+{
+  "name": "VoiceBridge – Clinical Communication Assistant",
+  "description": "AI-assisted inpatient clinical communication documentation prototype for hospitals in India, supporting Tamil, English, and Tamil-English surgical consent and ICU discussions.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

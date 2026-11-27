@@ -1,0 +1,14 @@
+services:
+  voicebridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # Optional: pass GEMINI_API_KEY from host environment to enable real audio transcription
+      # Starts cleanly with no API key required when unset
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    restart: unless-stopped
