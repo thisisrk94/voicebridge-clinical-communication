@@ -697,6 +697,14 @@ async function createApp() {
   // Legacy Gemini re-analysis route (kept compatible)
   app.post('/api/consultations/:id/reanalyze-gemini', async (req: Request, res: Response) => {
     try {
+      if (!isGeminiApiConfigured()) {
+        res.status(503).json({
+          error:
+            'Gemini clinical analysis is unavailable because GEMINI_API_KEY is not configured in the server environment.',
+          code: 'API_KEY_NOT_CONFIGURED',
+        });
+        return;
+      }
       const id = sanitizeText(req.params.id, 64);
       const record = consultationStore.getById(id);
       if (!record) {

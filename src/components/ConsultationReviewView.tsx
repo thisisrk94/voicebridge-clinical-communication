@@ -238,6 +238,16 @@ export function ConsultationReviewView({
     notCapturedItems,
   ]);
 
+  const handleExportText = () => {
+    downloadClinicalRecordText(record);
+    setFeedback({
+      type: 'success',
+      message: hasUnsavedChanges
+        ? `Exported text summary for the last saved record (${record.encounterId}). Click Save Draft Changes or Approve Consultation Record first to include unsaved edits.`
+        : `Downloaded text summary for ${record.encounterId}.`,
+    });
+  };
+
   const handleExportPdf = async () => {
     setExportingPdf(true);
     try {
@@ -593,7 +603,7 @@ export function ConsultationReviewView({
         <div className="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
           <button
             type="button"
-            onClick={() => downloadClinicalRecordText(record)}
+            onClick={handleExportText}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0F2942] bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />

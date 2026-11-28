@@ -1013,6 +1013,21 @@ export function NewConsultationView({
                 </div>
               </div>
 
+              {isServerTranscriptionUnconfigured && micState !== 'captured' && (
+                <div className="bg-amber-50 border border-amber-200 rounded-md p-3 flex items-start gap-2 text-xs text-amber-900">
+                  <AlertTriangle
+                    className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <p className="leading-relaxed">
+                    <strong className="font-semibold">
+                      Live audio transcription not configured:
+                    </strong>{' '}
+                    Set <span className="font-mono">GEMINI_API_KEY</span> in the server environment to enable Gemini speech-to-text. Microphone recording, manual documentation, simulated demos, and PDF/text exports remain fully available.
+                  </p>
+                </div>
+              )}
+
               {!isBrowserMediaSupported && (
                 <div className="bg-amber-50 border border-amber-200 rounded-md p-3.5 flex items-start gap-2.5 text-xs text-amber-900">
                   <MicOff
